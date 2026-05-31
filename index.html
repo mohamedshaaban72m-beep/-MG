@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اسأل فني MG</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #111;
+    color: white;
+    cursor: pointer;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px #ddd;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+.delete {
+    background: red;
+    color: white;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>اسأل فني MG</h1>
+<p>بحث + إضافة قطع غيار وأسعارها</p>
+</header>
+
+<div class="container">
+
+<!-- إضافة قطعة -->
+<h3>إضافة قطعة جديدة</h3>
+<input type="text" id="name" placeholder="اسم القطعة">
+<input type="number" id="price" placeholder="السعر">
+<button onclick="addPart()">إضافة</button>
+
+<hr>
+
+<!-- بحث -->
+<input type="text" id="search" placeholder="ابحث عن قطعة...">
+
+<div id="parts"></div>
+
+</div>
+
+<script>
+
+let parts = [
+    {name: "فلتر زيت MG", price: 250},
+    {name: "تيل فرامل MG", price: 650},
+    {name: "بوجيهات MG", price: 400},
+    {name: "بطارية MG", price: 3200}
+];
+
+function render() {
+    let container = document.getElementById("parts");
+    container.innerHTML = "";
+
+    parts.forEach((p, index) => {
+        container.innerHTML += `
+        <div class="card">
+            <h3>${p.name}</h3>
+            <p class="price">السعر: ${p.price} جنيه</p>
+            <button class="delete" onclick="removePart(${index})">حذف</button>
+        </div>
+        `;
+    });
+}
+
+function addPart() {
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+
+    if(name && price) {
+        parts.push({name, price});
+        render();
+    }
+}
+
+function removePart(index) {
+    parts.splice(index, 1);
+    render();
+}
+
+document.getElementById("search").addEventListener("input", function() {
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(value) ? "block" : "none";
+    });
+});
+
+render();
+
+</script>
+
+</body>
+</html>
